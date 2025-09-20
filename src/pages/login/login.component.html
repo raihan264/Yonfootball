@@ -1,0 +1,55 @@
+<div class="flex items-center justify-center min-h-screen bg-slate-100">
+  <div class="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-lg">
+    <div class="text-center">
+       <div class="flex items-center justify-center space-x-3 mb-4">
+          <svg class="h-10 w-10 text-orange-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm-3.5-7.48L5.71 7.21c.99-.5 2.1-1.21 3.29-1.21.85 0 1.69.17 2.45.48l-2.66 2.66-2.29 2.29zm8.5 4.55V16c0-1.1-.9-2-2-2h-1L9.21 9.21c.58-.13 1.17-.21 1.79-.21 4.08 0 7.44 3.05 7.93 7l-1.42.02z"/>
+          </svg>
+          <h1 class="text-3xl font-extrabold text-slate-900">
+            <span class="text-orange-500">Yon</span> Football
+          </h1>
+        </div>
+      <h2 class="text-2xl font-bold text-slate-700">Admin Login</h2>
+      <p class="text-slate-500">Silakan masuk untuk mengelola produk.</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+      <div>
+        <label for="username" class="block text-sm font-medium text-slate-700">Username</label>
+        <input id="username" type="text" formControlName="username"
+               class="w-full px-4 py-2 mt-1 text-slate-900 bg-slate-50 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+               placeholder="yonfootball.com">
+         @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched) {
+            <p class="text-red-500 text-xs mt-1">Username wajib diisi.</p>
+         }
+      </div>
+      <div>
+        <label for="password" class="block text-sm font-medium text-slate-700">Password</label>
+        <input id="password" type="password" formControlName="password"
+               class="w-full px-4 py-2 mt-1 text-slate-900 bg-slate-50 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+               placeholder="••••••••">
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+            <p class="text-red-500 text-xs mt-1">Password wajib diisi.</p>
+        }
+      </div>
+
+      @if(loginError()) {
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-md text-sm">
+            {{ loginError() }}
+        </div>
+      }
+
+      <div>
+        <button type="submit" [disabled]="loginForm.invalid"
+                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 disabled:opacity-50 disabled:cursor-not-allowed">
+          Masuk
+        </button>
+      </div>
+    </form>
+     <div class="text-center text-sm text-slate-500">
+      <a routerLink="/" class="font-medium text-orange-600 hover:text-orange-500">
+        &larr; Kembali ke Toko
+      </a>
+    </div>
+  </div>
+</div>
